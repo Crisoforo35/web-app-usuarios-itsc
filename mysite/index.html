@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RegistroPlus | Registro de usuarios</title>
+
+  <!-- Materialize CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+  >
+
+  <!-- Iconos Material -->
+  <link
+    href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar-custom">
+    <div class="nav-wrapper container">
+      <a href="#" class="brand-logo">
+        <i class="material-icons left">app_registration</i>
+        RegistroPlus
+      </a>
+
+      <ul class="right hide-on-med-and-down">
+        <li><a href="#registro">Registrarse</a></li>
+        <li><a href="#registros">Registros</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row valign-wrapper hero-content">
+
+        <div class="col s12 m7">
+          <span class="hero-tag">PLATAFORMA DE REGISTRO</span>
+
+          <h1>Administra tus registros de forma <span>simple y rápida.</span></h1>
+
+          <p class="hero-description">
+            Registra usuarios, consulta su información y administra
+            tus datos fácilmente desde una interfaz moderna.
+          </p>
+
+          <a href="#registro" class="btn-large waves-effect waves-light">
+            Comenzar ahora
+            <i class="material-icons right">arrow_forward</i>
+          </a>
+        </div>
+
+        <div class="col s12 m5">
+          <div class="hero-card z-depth-3">
+            <i class="material-icons large">storage</i>
+            <h5>Datos organizados</h5>
+            <p>
+              Tus registros se almacenan temporalmente en este navegador
+              utilizando Local Storage.
+            </p>
+
+            <div class="hero-stat">
+              <strong id="heroCounter">0</strong>
+              <span>Registros almacenados</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario -->
+  <section id="registro" class="section section-light">
+    <div class="container">
+
+      <div class="section-heading center-align">
+        <span class="section-label">NUEVO REGISTRO</span>
+        <h3>Registra tus datos</h3>
+        <p>Completa el formulario para agregar un nuevo usuario.</p>
+      </div>
+
+      <div class="row">
+        <div class="col s12 l8 offset-l2">
+          <div class="card form-card">
+            <div class="card-content">
+
+              <form id="registerForm">
+
+                <input type="hidden" id="editIndex" value="-1">
+
+                <div class="row">
+
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix">person</i>
+                    <input id="nombre" type="text" required>
+                    <label for="nombre">Nombre completo</label>
+                  </div>
+
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix">email</i>
+                    <input id="email" type="email" required>
+                    <label for="email">Correo electrónico</label>
+                  </div>
+
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix">phone</i>
+                    <input id="telefono" type="tel" required>
+                    <label for="telefono">Teléfono</label>
+                  </div>
+
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix">work</i>
+                    <input id="ocupacion" type="text" required>
+                    <label for="ocupacion">Ocupación</label>
+                  </div>
+
+                </div>
+
+                <div class="form-actions">
+                  <button
+                    type="submit"
+                    id="submitButton"
+                    class="btn waves-effect waves-light"
+                  >
+                    <i class="material-icons left">person_add</i>
+                    Guardar registro
+                  </button>
+
+                  <button
+                    type="button"
+                    id="cancelEdit"
+                    class="btn-flat waves-effect hidden"
+                  >
+                    Cancelar edición
+                  </button>
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Registros -->
+  <section id="registros" class="section section-gray">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-label">ADMINISTRACIÓN</span>
+
+        <div class="heading-flex">
+          <div>
+            <h3>Registros almacenados</h3>
+            <p>Consulta, edita o elimina los registros actuales.</p>
+          </div>
+
+          <div class="record-counter">
+            <i class="material-icons">groups</i>
+            <span id="recordCounter">0 registros</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state center-align">
+        <i class="material-icons large">folder_open</i>
+        <h5>No hay registros todavía</h5>
+        <p>Agrega tu primer usuario desde el formulario.</p>
+      </div>
+
+      <div id="recordsContainer" class="row"></div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="page-footer footer-custom">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 center-align">
+          <p>
+            © 2026 RegistroPlus · Datos almacenados localmente en tu navegador
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

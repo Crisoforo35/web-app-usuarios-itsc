@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: apache_php_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./mysite:/var/www/html
+    depends_on:
+      - db
+      - api_node
+    restart: unless-stopped
+
+  api_node:
+    image: node:20-alpine
+    container_name: nodejs_backend
+    working_dir: /usr/src/app
+    ports:
+      # Cambia el 3000 si tu backend de Node usa otro puerto
+      - "3000:3000"
+    volumes:
+      # Monta tu código para que los cambios se reflejen sin reconstruir
+      - ./my_site_backend:/usr/src/app
+    environment:
+      # Variables de entorno para que Node se conecte a la BD en Docker
+      - DB_HOST=db
+      - DB_USER=usuario_db
+      - DB_PASS=password_db
+      - DB_NAME=nombre_base_datos
+    # Docker instala las dependencias y arranca la app de forma nativa (sin PM2)
+    command: sh -c "npm install && npm start"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_segura
+      MYSQL_DATABASE: nombre_base_datos
+      MYSQL_USER: usuario_db
+      MYSQL_PASSWORD: password_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  db_data:
